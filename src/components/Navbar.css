@@ -1,0 +1,76 @@
+.navbar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 60px;
+  width: 100%;
+  height: 80px;
+  background: rgba(68, 35, 130, 0.28);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.navbar-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 1280px;
+  max-width: 100%;
+  height: 48px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-links a {
+  font-family: 'TXC Pearl', 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 29px;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #ffddff;
+}
+
+.navbar-cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  width: 160px;
+  height: 48px;
+  background: linear-gradient(107.4deg, #231b39 7.8%, #5c34d7 48.37%, #ffddff 108.45%);
+  border-radius: 64px;
+  border: none;
+  cursor: pointer;
+  font-family: 'TXC Pearl', 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 29px;
+  color: #ffffff;
+  transition: opacity 0.2s;
+}
+
+.navbar-cta:hover {
+  opacity: 0.85;
+}
