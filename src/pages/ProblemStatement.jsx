@@ -7,7 +7,7 @@ const HEADER_IMAGE_HIGH = 'https://www.figma.com/api/mcp/asset/2838dd46-2253-42a
 const HEADER_IMAGE_MID = 'https://www.figma.com/api/mcp/asset/5a690804-8a7c-4576-ac1f-ce9a9a444908';
 const HEADER_IMAGE_LOW = 'https://www.figma.com/api/mcp/asset/6df8bc13-3854-472f-ae3b-b3839b23bda1';
 const HEADER_IMAGE_NO = 'https://www.figma.com/api/mcp/asset/cd6c5e14-8373-41b2-a04c-fe9358f9bd00';
-const CARD_LOGO_IMAGE = 'https://www.figma.com/api/mcp/asset/ac881a8c-e12f-4145-accb-a800b8d4ddf5';
+const CARD_LOGO_IMAGE = '/images/problem-card-logo-accent.png';
 
 /* ─── Icons ─────────────────────────────────────────────── */
 
