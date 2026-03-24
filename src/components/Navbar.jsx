@@ -1,15 +1,13 @@
 import './Navbar.css';
 
+const SRISTI_LOGO = 'https://www.figma.com/api/mcp/asset/b8683f00-eb8e-49e8-82ee-365c86c73191';
+
 const Navbar = ({ activePage = 'home' }) => {
   return (
     <nav className="navbar">
       <div className="navbar-inner">
         <div className="navbar-logo">
-          <svg width="120" height="38" viewBox="0 0 120 38" fill="none">
-            <text x="0" y="30" fontFamily="TXC Pearl, sans-serif" fontSize="28" fill="#FEFEFE" fontWeight="400">
-              SRISTI
-            </text>
-          </svg>
+          <img src={SRISTI_LOGO} alt="Sristi logo" />
         </div>
 
         <div className="navbar-links">

@@ -15,7 +15,7 @@
   bottom: -40px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'TXC Pearl', 'Segoe UI', sans-serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(120px, 35vw, 514px);
   line-height: 1;
@@ -91,7 +91,7 @@
 }
 
 .footer-description {
-  font-family: 'Kiona', 'Segoe UI', sans-serif;
+  font-family: var(--font-footer);
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
@@ -106,7 +106,7 @@
 }
 
 .footer-address-label {
-  font-family: 'Kiona', 'Segoe UI', sans-serif;
+  font-family: var(--font-footer);
   font-weight: 700;
   font-size: 16px;
   line-height: 24px;
@@ -116,7 +116,7 @@
 }
 
 .footer-address-text {
-  font-family: 'Kiona', 'Segoe UI', sans-serif;
+  font-family: var(--font-footer);
   font-weight: 400;
   font-size: 16px;
   line-height: 160%;
@@ -141,7 +141,7 @@
 }
 
 .footer-col-title {
-  font-family: 'Kiona', 'Segoe UI', sans-serif;
+  font-family: var(--font-footer);
   font-weight: 700;
   font-size: 16px;
   line-height: 24px;
@@ -157,7 +157,7 @@
 }
 
 .footer-col-links a {
-  font-family: 'Kiona', 'Segoe UI', sans-serif;
+  font-family: var(--font-footer);
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;

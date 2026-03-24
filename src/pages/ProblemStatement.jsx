@@ -3,6 +3,12 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './ProblemStatement.css';
 
+const HEADER_IMAGE_HIGH = 'https://www.figma.com/api/mcp/asset/2838dd46-2253-42a1-a91b-ee54a507555f';
+const HEADER_IMAGE_MID = 'https://www.figma.com/api/mcp/asset/5a690804-8a7c-4576-ac1f-ce9a9a444908';
+const HEADER_IMAGE_LOW = 'https://www.figma.com/api/mcp/asset/6df8bc13-3854-472f-ae3b-b3839b23bda1';
+const HEADER_IMAGE_NO = 'https://www.figma.com/api/mcp/asset/cd6c5e14-8373-41b2-a04c-fe9358f9bd00';
+const CARD_LOGO_IMAGE = 'https://www.figma.com/api/mcp/asset/ac881a8c-e12f-4145-accb-a800b8d4ddf5';
+
 /* ─── Icons ─────────────────────────────────────────────── */
 
 const ArrowRight = () => (
@@ -55,13 +61,10 @@ const PdfArrow = () => (
 
 /* ─── Problem Card ───────────────────────────────────────── */
 
-const ProblemCard = ({ name, category, pdfUrl, logoColor }) => (
+const ProblemCard = ({ name, category, pdfUrl }) => (
   <div className="problem-card">
-    <div className="card-logo-area" style={{ background: logoColor || 'rgba(255,255,255,0.05)' }}>
-      <div className="card-logo-inner">
-        <div className="logo-placeholder-ring" />
-        <div className="logo-placeholder-bar" />
-      </div>
+    <div className="card-logo-area">
+      <img src={CARD_LOGO_IMAGE} alt="" className="card-logo-image" />
     </div>
 
     <div className="card-content">
@@ -77,7 +80,7 @@ const ProblemCard = ({ name, category, pdfUrl, logoColor }) => (
 
 /* ─── Problem Section ────────────────────────────────────── */
 
-const ProblemSection = ({ type, description, problems, bgClass }) => {
+const ProblemSection = ({ type, description, problems, headerImage }) => {
   const [startIndex, setStartIndex] = useState(0);
   const totalPages = Math.ceil(problems.length / 2);
   const currentPage = Math.floor(startIndex / 2);
@@ -95,7 +98,8 @@ const ProblemSection = ({ type, description, problems, bgClass }) => {
   return (
     <div className="problem-section">
       {/* Header strip */}
-      <div className={`section-header ${bgClass}`}>
+      <div className="section-header">
+        <img src={headerImage} alt="" className="section-header-image" />
         <div className="header-overlay" />
         <div className="header-text">
           <h2 className="section-type">{type}</h2>
@@ -137,17 +141,18 @@ const ProblemSection = ({ type, description, problems, bgClass }) => {
           </button>
         </div>
 
-        {/* Pagination dots */}
-        <div className="pagination-dots">
-          {Array.from({ length: totalPages }).map((_, i) => (
-            <button
-              key={i}
-              className={`dot ${i === currentPage ? 'active' : ''}`}
-              onClick={() => setStartIndex(i * 2)}
-              aria-label={`Page ${i + 1}`}
-            />
-          ))}
-        </div>
+        {totalPages > 1 && (
+          <div className="pagination-dots">
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                key={i}
+                className={`dot ${i === currentPage ? 'active' : ''}`}
+                onClick={() => setStartIndex(i * 2)}
+                aria-label={`Page ${i + 1}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -161,12 +166,12 @@ const problemData = [
     type: 'HIGH PREP',
     description:
       'The problem statement drops in early April, with a 2.5–3 week window for complex problem solving.',
-    bgClass: 'bg-high-prep',
+    headerImage: HEADER_IMAGE_HIGH,
     problems: [
-      { id: 1, name: 'SMART CITY SOLUTION', category: 'Smart Cities', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 2, name: 'AI IN HEALTHCARE', category: 'Healthcare', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
-      { id: 3, name: 'GREEN ENERGY GRID', category: 'Sustainability', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 4, name: 'EDU TECH PLATFORM', category: 'Education', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
+      { id: 1, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 2, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 3, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 4, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
     ],
   },
   {
@@ -174,12 +179,12 @@ const problemData = [
     type: 'MID PREP',
     description:
       'The problem statement drops in early April, with a 2.5–3 week window for complex problem solving.',
-    bgClass: 'bg-mid-prep',
+    headerImage: HEADER_IMAGE_MID,
     problems: [
-      { id: 1, name: 'BLOCKCHAIN FINANCE', category: 'FinTech', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 2, name: 'CYBER SECURITY', category: 'Security', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
-      { id: 3, name: 'AGRI TECH CONNECT', category: 'Agriculture', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 4, name: 'DRONE LOGISTICS', category: 'Logistics', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
+      { id: 1, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 2, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 3, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 4, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
     ],
   },
   {
@@ -187,12 +192,12 @@ const problemData = [
     type: 'LOW PREP',
     description:
       'The problem statement drops in early April, with a 2.5–3 week window for complex problem solving.',
-    bgClass: 'bg-low-prep',
+    headerImage: HEADER_IMAGE_LOW,
     problems: [
-      { id: 1, name: 'WATER MANAGEMENT', category: 'Environment', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 2, name: 'WASTE TO ENERGY', category: 'Sustainability', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
-      { id: 3, name: 'TRAFFIC AI CONTROL', category: 'Urban Tech', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 4, name: 'MENTAL HEALTH APP', category: 'Healthcare', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
+      { id: 1, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 2, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 3, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 4, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
     ],
   },
   {
@@ -200,12 +205,12 @@ const problemData = [
     type: 'NO-PREP',
     description:
       'The problem statement drops in early April, with a 2.5–3 week window for complex problem solving.',
-    bgClass: 'bg-no-prep',
+    headerImage: HEADER_IMAGE_NO,
     problems: [
-      { id: 1, name: 'RAPID PROTOTYPE', category: 'Innovation', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 2, name: 'OPEN CHALLENGE', category: 'Open Track', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
-      { id: 3, name: 'QUICK HACK', category: 'General', pdfUrl: '#', logoColor: 'rgba(92,52,215,0.3)' },
-      { id: 4, name: 'FLASH BUILD', category: 'Speed Round', pdfUrl: '#', logoColor: 'rgba(35,27,57,0.6)' },
+      { id: 1, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 2, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 3, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
+      { id: 4, name: 'PROBLEM NAME', category: 'Category', pdfUrl: '#' },
     ],
   },
 ];
